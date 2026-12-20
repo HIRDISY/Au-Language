@@ -1,0 +1,29 @@
+; input: %t (byte tokens), %m (merge table), %limit (vocabulary size)
+scan:
+  set %best %limit
+  set %at -1
+  set %i 0
+  len %n %t
+pairs:
+  add %j %i 1
+  lt %ok %j %n
+  brz %ok chosen
+  get %a %t %i
+  get %b %t %j
+  pair %key %a %b
+  find %id %m %key %limit
+  lt %better %id %best
+  brz %better advance
+  set %best %id
+  set %at %i
+advance:
+  set %i %j
+  jump pairs
+chosen:
+  lt %none %at 0
+  brz %none merge
+  ret %t
+merge:
+  put %t %at 2 %best
+  jump scan
+
