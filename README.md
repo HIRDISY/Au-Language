@@ -1,4 +1,4 @@
-# Au Language 0.1
+# Au Language 0.2
 Au is a compact, language-neutral representation for desktop-assistant intent experiments. It is not Obsidian: model weights, model training, and desktop control are not part of this release.
 
 This preview includes two small formats, not a self-hosting general-purpose toolchain:
@@ -13,7 +13,12 @@ Python 3.8 or later, standard library only:
     python -X utf8 simulate.py examples/branch.json
     python -X utf8 -m unittest -v
 
-See SPEC.md for both formats. The verifier recognizes a narrowly defined grammar; an accepted comparison is not a general natural-language proof. No operating system input, audio, screen capture, or network access is implemented here.
+## New in 0.2
+`au_events.py` extends the numeric intent format with a fresh-event barrier and an explicit cancellation operation for the in-memory simulator. Conditional branches evaluate the current snapshot after the barrier completes. The 0.1 text parser and simulator remain compatible; opcode 4 is currently authored directly as numeric JSON, not inferred from text.
+
+    python -X utf8 au_events.py examples/event.json
+
+See [CHANGELOG.md](CHANGELOG.md) and SPEC.md for both formats. The verifier recognizes a narrowly defined grammar; an accepted comparison is not a general natural-language proof. No operating system input, audio, screen capture, or network access is implemented here.
 
 ## Author and license
 Hirdisy · MIT. See [LICENSE](LICENSE).
